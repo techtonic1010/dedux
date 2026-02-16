@@ -1,0 +1,195 @@
+{
+  "regime": "new",
+  "financial_year": "2025",
+  "description": "NEW Tax Regime deduction rules (Budget 2024)",
+
+  "rules": [
+
+    {
+      "id": "detect_senior_citizen",
+      "priority": 1,
+      "description": "Set senior citizen flag based on age",
+      "conditions": {"field": "age", "op": ">=", "value": 60},
+      "actions": [
+        {"type": "set_fact", "field": "is_senior_citizen", "value": true},
+        {"type": "add_tag", "tag": "senior_citizen"}
+      ]
+    },
+
+    {
+      "id": "detect_super_senior_citizen",
+      "priority": 2,
+      "description": "Set super senior citizen flag",
+      "conditions": {"field": "age", "op": ">=", "value": 80},
+      "actions": [
+        {"type": "set_fact", "field": "is_super_senior_citizen", "value": true},
+        {"type": "add_tag", "tag": "super_senior_citizen"}
+      ]
+    },
+
+    {
+      "id": "compute_house_property_income",
+      "priority": 3,
+      "description": "Compute income from house property (NAV - 30% - interest)",
+      "conditions": null,
+      "actions": [
+        {"type": "compute_house_property_income", "target": "income_from_house_property"}
+      ]
+    },
+
+    {
+      "id": "compute_other_sources_income",
+      "priority": 4,
+      "description": "Sum all other sources income",
+      "conditions": null,
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": ["savings_interest", "fd_interest", "rd_interest", "dividends", "other_income"],
+          "target": "income_from_other_sources"
+        }
+      ]
+    },
+
+    {
+      "id": "compute_capital_gains_total",
+      "priority": 4,
+      "description": "Sum all capital gains",
+      "conditions": null,
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": ["stcg_equity", "stcg_other", "ltcg_equity", "ltcg_property", "ltcg_other"],
+          "target": "total_capital_gains"
+        }
+      ]
+    },
+
+    {
+      "id": "compute_gross_total_income",
+      "priority": 5,
+      "description": "Compute GTI = Salary + House Property + Capital Gains + Other Sources",
+      "conditions": null,
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": ["gross_salary", "income_from_house_property", "total_capital_gains", "income_from_other_sources"],
+          "target": "gross_total_income"
+        }
+      ]
+    },
+
+    {
+      "id": "apply_standard_deduction_salary",
+      "priority": 10,
+      "description": "Standard deduction from salary (₹75,000 for FY 2025)",
+      "conditions": {"field": "gross_salary", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "set_fact",
+          "field": "standard_deduction_amount",
+          "value": 75000
+        },
+        {
+          "type": "add_tag",
+          "tag": "standard_deduction_applied"
+        }
+      ]
+    },
+
+    {
+      "id": "compute_80ccd2_employer_nps",
+      "priority": 15,
+      "description": "80CCD(2) - Employer NPS contribution (10% private / 14% govt)",
+      "conditions": {"field": "employer_nps", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "compute_80ccd2",
+          "target": "deduction_80ccd2"
+        }
+      ]
+    },
+
+    {
+      "id": "compute_section_24b_let_out",
+      "priority": 20,
+      "description": "Section 24(b) - Home loan interest for let-out property (actual allowed)",
+      "conditions": {
+        "all": [
+          {"field": "home_loan_interest", "op": ">", "value": 0},
+          {"field": "is_self_occupied", "op": "==", "value": false}
+        ]
+      },
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": ["home_loan_interest"],
+          "target": "deduction_24b"
+        }
+      ]
+    },
+
+    {
+      "id": "compute_80cch_agniveer",
+      "priority": 25,
+      "description": "80CCH(2) - Agniveer Corpus contribution (full amount allowed)",
+      "conditions": {"field": "agniveer_contribution", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": ["agniveer_contribution"],
+          "target": "deduction_80cch"
+        }
+      ]
+    },
+
+    {
+      "id": "compute_80jjaa_business",
+      "priority": 30,
+      "description": "80JJAA - 30% of additional employee cost (business only)",
+      "conditions": {"field": "additional_employee_cost", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "compute_80jjaa",
+          "target": "deduction_80jjaa"
+        }
+      ]
+    },
+
+    {
+      "id": "aggregate_all_deductions",
+      "priority": 100,
+      "description": "Sum all allowed deductions under new regime",
+      "conditions": null,
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": [
+            "standard_deduction_amount",
+            "deduction_80ccd2",
+            "deduction_24b",
+            "deduction_80cch",
+            "deduction_80jjaa"
+          ],
+          "target": "total_deductions"
+        }
+      ]
+    },
+
+    {
+      "id": "compute_taxable_income",
+      "priority": 101,
+      "description": "Compute Taxable Income = GTI - Total Deductions",
+      "conditions": null,
+      "actions": [
+        {
+          "type": "subtract",
+          "minuend": "gross_total_income",
+          "subtrahend": "total_deductions",
+          "target": "taxable_income"
+        }
+      ]
+    }
+  ]
+}
+

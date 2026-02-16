@@ -1,0 +1,123 @@
+{
+  "strategies": [
+    {
+      "id": "ltcg_optimization",
+      "name": "LTCG Tax Harvesting",
+      "model_file": "../extraction/models/xgb_ltcg_model.joblib",
+      "description": "Optimize long-term capital gains by utilizing ₹1L exemption",
+      "category": "investment"
+    },
+    {
+      "id": "parent_investment_routing",
+      "name": "Parent Investment Routing",
+      "model_file": "../extraction/models/xgb_invest_parents.joblib",
+      "description": "Route investments through parents in lower tax bracket",
+      "category": "family_tax_arbitrage"
+    },
+    {
+      "id": "donation_80g",
+      "name": "80G Donation Optimization",
+      "model_file": "../extraction/models/xgb_80g_model.joblib",
+      "description": "Maximize 80G deductions through strategic donations",
+      "category": "deduction"
+    },
+    {
+      "id": "huf_creation",
+      "name": "HUF Creation & Tax Savings",
+      "model_file": "../extraction/models/xgb_huf_model.joblib",
+      "description": "Create Hindu Undivided Family for additional tax benefits",
+      "category": "entity_structuring"
+    },
+    {
+      "id": "senior_parent_insurance",
+      "name": "Senior Parent Medical Insurance (80D)",
+      "model_file": "../extraction/models/xgb_parents_medical_80d.joblib",
+      "description": "Optimize 80D by claiming senior parent insurance (₹50K deduction)",
+      "category": "deduction"
+    },
+    {
+      "id": "nps_80ccd1b_extra",
+      "name": "NPS Additional Deduction (80CCD(1B))",
+      "model_file": "../extraction/models/xgb_nps_80ccd1b.joblib",
+      "description": "Extra ₹50K deduction through NPS beyond 80C limit",
+      "category": "deduction"
+    },
+    {
+      "id": "gift_children",
+      "name": "Gift to Adult Children",
+      "model_file": "../extraction/models/xgb_gift_children_model.joblib",
+      "description": "Transfer assets to adult children for tax-free income splitting",
+      "category": "family_tax_arbitrage"
+    },
+    {
+      "id": "interest_parents_24b",
+      "name": "Interest Deduction on Self-Occupied Property (24b)",
+      "model_file": "../extraction/models/xgb_interest_parents_24b.joblib",
+      "description": "Claim home loan interest deduction up to ₹2L under Section 24b",
+      "category": "deduction"
+    },
+    {
+      "id": "joint_ownership",
+      "name": "Joint Property Ownership Strategy",
+      "model_file": "../extraction/models/xgb_joint_ownership.joblib",
+      "description": "Optimize tax through joint ownership of property with family members",
+      "category": "family_tax_arbitrage"
+    },
+    {
+      "id": "leave_encashment",
+      "name": "Leave Encashment Optimization",
+      "model_file": "../extraction/models/xgb_leave_encashment.joblib",
+      "description": "Optimize timing of leave encashment for maximum tax benefit",
+      "category": "salary_optimization"
+    },
+    {
+      "id": "loan_relatives",
+      "name": "Loan to Relatives Strategy",
+      "model_file": "../extraction/models/xgb_loan_relatives.joblib",
+      "description": "Structure loans to relatives for legitimate tax planning",
+      "category": "family_tax_arbitrage"
+    },
+    {
+      "id": "lta_exemption",
+      "name": "Leave Travel Allowance (LTA)",
+      "model_file": "../extraction/models/xgb_lta_model.joblib",
+      "description": "Maximize LTA exemption for travel expenses",
+      "category": "salary_optimization"
+    },
+    {
+      "id": "political_donation_80ggc",
+      "name": "Political Donation (80GGC)",
+      "model_file": "../extraction/models/xgb_political_donation_80ggc.joblib",
+      "description": "100% deduction on political party donations under 80GGC",
+      "category": "deduction"
+    },
+    {
+      "id": "reinvest_ppf_80c",
+      "name": "PPF Reinvestment Strategy (80C)",
+      "model_file": "../extraction/models/xgb_reinvest_ppf_80c.joblib",
+      "description": "Maximize 80C through strategic PPF contributions",
+      "category": "deduction"
+    },
+    {
+      "id": "rent_to_parents",
+      "name": "Rent to Parents Strategy",
+      "model_file": "../extraction/models/xgb_rent_to_parents.joblib",
+      "description": "Claim HRA by paying rent to parents for tax optimization",
+      "category": "family_tax_arbitrage"
+    },
+    {
+      "id": "salary_flexi",
+      "name": "Salary Restructuring (Flexi-Pay)",
+      "model_file": "../extraction/models/xgb_salary_flexi.joblib",
+      "description": "Restructure salary components for maximum tax efficiency",
+      "category": "salary_optimization"
+    },
+    {
+      "id": "setoff_capital_losses",
+      "name": "Capital Loss Set-off Strategy",
+      "model_file": "../extraction/models/xgb_setoff_capital_losses (1).joblib",
+      "description": "Set off capital losses against gains for tax optimization",
+      "category": "investment"
+    }
+  ]
+}

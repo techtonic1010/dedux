@@ -1,0 +1,67 @@
+{
+  "financial_year": "2025",
+  "assessment_year": "2025-26",
+  "comment": "Tax constants and limits for FY 2024-25 (Budget 2024)",
+  
+  "deduction_limits": {
+    "80c_limit": 150000,
+    "80ccc_limit": 150000,
+    "80ccd1_limit": 150000,
+    "80c_combined_limit": 150000,
+    "80ccd1b_limit": 50000,
+    "80ccd2_limit_percent": 10,
+    
+    "80d_self_limit": 25000,
+    "80d_self_senior_limit": 50000,
+    "80d_parents_limit": 25000,
+    "80d_parents_senior_limit": 50000,
+    
+    "80e_limit": null,
+    "80tta_limit": 10000,
+    "80ttb_limit": 50000,
+    
+    "section_24b_limit": 200000,
+    "section_24b_letout_limit": null,
+    
+    "80g_50_percent": true,
+    "80g_100_percent": true,
+    
+    "80ddb_limit": 40000,
+    "80ddb_senior_limit": 100000,
+    
+    "80dd_normal": 75000,
+    "80dd_severe": 125000,
+    
+    "80u_normal": 75000,
+    "80u_severe": 125000,
+    
+    "80eea_limit": 150000,
+    "80eeb_limit": 150000,
+    
+    "80gg_limit": 60000,
+    "80gga_limit": null,
+    "80ggc_limit": null
+  },
+  
+  "age_thresholds": {
+    "senior_citizen_age": 60,
+    "super_senior_citizen_age": 80
+  },
+  
+  "standard_deduction": {
+    "old_regime": 50000,
+    "new_regime": 50000
+  },
+  
+  "regime_applicability": {
+    "old_regime": [
+      "80c", "80ccc", "80ccd1", "80ccd1b", "80ccd2",
+      "80d", "80e", "80tta", "80ttb", "80g", "80gg",
+      "80ddb", "80dd", "80u", "section_24b", "hra",
+      "80eea", "80eeb", "80gga", "80ggc"
+    ],
+    "new_regime": [
+      "80ccd2"
+    ]
+  }
+}

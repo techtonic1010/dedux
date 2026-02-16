@@ -1,0 +1,1168 @@
+{
+  "ltcg_optimization": {
+    "name": "LTCG Tax Harvesting",
+    "questions": [
+      {
+        "id": "ltcg_amount",
+        "text": "What is your approximate LTCG from equity this year?",
+        "type": "range",
+        "feature_name": "ltcg_amount_bracket",
+        "options": [
+          {
+            "label": "Less than \u20b950k",
+            "value": 0
+          },
+          {
+            "label": "\u20b950k - \u20b91L",
+            "value": 1
+          },
+          {
+            "label": "\u20b91L - \u20b92L",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b92L",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "ltcg_near_threshold",
+        "text": "Are you close to the \u20b91L LTCG exemption threshold (within \u00b120k)?",
+        "type": "boolean",
+        "feature_name": "ltcg_near_threshold"
+      },
+      {
+        "id": "unrealized_gains",
+        "text": "Do you have unrealized gains in equity holdings?",
+        "type": "boolean",
+        "feature_name": "has_unrealized_gains"
+      },
+      {
+        "id": "willing_to_sell_rebuy",
+        "text": "Are you willing to sell and rebuy stocks for tax harvesting?",
+        "type": "boolean",
+        "feature_name": "willing_to_sell_rebuy"
+      },
+      {
+        "id": "portfolio_diversified",
+        "text": "Is your equity portfolio well-diversified (5+ stocks/funds)?",
+        "type": "boolean",
+        "feature_name": "portfolio_diversified"
+      }
+    ]
+  },
+  "parent_investment_routing": {
+    "name": "Parent Investment Routing",
+    "questions": [
+      {
+        "id": "parents_financial_literacy",
+        "text": "Are your parents comfortable managing investments?",
+        "type": "boolean",
+        "feature_name": "parents_financially_literate"
+      },
+      {
+        "id": "parents_willing",
+        "text": "Are your parents willing to help with tax-saving strategies?",
+        "type": "boolean",
+        "feature_name": "parents_willing_to_cooperate"
+      },
+      {
+        "id": "gift_amount_capacity",
+        "text": "How much can you afford to gift to parents annually?",
+        "type": "range",
+        "feature_name": "gift_amount_capacity",
+        "options": [
+          {
+            "label": "Less than \u20b950k",
+            "value": 0
+          },
+          {
+            "label": "\u20b950k - \u20b91L",
+            "value": 1
+          },
+          {
+            "label": "\u20b91L - \u20b92L",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b92L",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "understand_gift_tax",
+        "text": "Do you understand gift tax rules and documentation?",
+        "type": "boolean",
+        "feature_name": "understands_gift_tax_rules"
+      },
+      {
+        "id": "parents_have_pan",
+        "text": "Do your parents have PAN cards?",
+        "type": "boolean",
+        "feature_name": "parents_have_pan"
+      }
+    ]
+  },
+  "donation_80g": {
+    "name": "80G Donation Optimization",
+    "questions": [
+      {
+        "id": "donation_amount",
+        "text": "How much do you donate annually?",
+        "type": "range",
+        "feature_name": "donation_amount_bracket",
+        "options": [
+          {
+            "label": "Less than \u20b910k",
+            "value": 0
+          },
+          {
+            "label": "\u20b910k - \u20b925k",
+            "value": 1
+          },
+          {
+            "label": "\u20b925k - \u20b950k",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b950k",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "has_80g_receipts",
+        "text": "Do you have 80G-eligible donation receipts?",
+        "type": "boolean",
+        "feature_name": "has_80g_receipts"
+      },
+      {
+        "id": "willing_to_increase_donations",
+        "text": "Are you willing to increase charitable donations for tax benefits?",
+        "type": "boolean",
+        "feature_name": "willing_to_increase_donations"
+      },
+      {
+        "id": "prefers_specific_causes",
+        "text": "Do you prefer donating to specific causes/organizations?",
+        "type": "boolean",
+        "feature_name": "has_donation_preferences"
+      }
+    ]
+  },
+  "huf_creation": {
+    "name": "HUF Creation & Tax Savings",
+    "questions": [
+      {
+        "id": "hindu_religion",
+        "text": "Are you Hindu, Jain, Sikh, or Buddhist? (HUF eligibility requirement)",
+        "type": "boolean",
+        "feature_name": "eligible_for_huf"
+      },
+      {
+        "id": "has_ancestral_property",
+        "text": "Do you have ancestral property or joint family assets?",
+        "type": "boolean",
+        "feature_name": "has_ancestral_property"
+      },
+      {
+        "id": "willing_complexity",
+        "text": "Are you comfortable with additional tax filings and compliance?",
+        "type": "boolean",
+        "feature_name": "willing_huf_complexity"
+      },
+      {
+        "id": "family_agreement",
+        "text": "Would your family members agree to HUF formation?",
+        "type": "boolean",
+        "feature_name": "family_agrees_huf"
+      },
+      {
+        "id": "has_ca_support",
+        "text": "Do you have access to a CA for HUF setup and filing?",
+        "type": "boolean",
+        "feature_name": "has_ca_for_huf"
+      }
+    ]
+  },
+  "senior_parent_insurance": {
+    "name": "Senior Parent Insurance Strategy",
+    "questions": [
+      {
+        "id": "parents_senior_citizen",
+        "text": "Are your parents senior citizens (60+)?",
+        "type": "boolean",
+        "feature_name": "parents_are_senior"
+      },
+      {
+        "id": "parents_health_status",
+        "text": "What is your parents' health status?",
+        "type": "range",
+        "feature_name": "parents_health_status",
+        "options": [
+          {
+            "label": "Good health, no pre-existing conditions",
+            "value": 0
+          },
+          {
+            "label": "Minor health issues",
+            "value": 1
+          },
+          {
+            "label": "Chronic conditions but stable",
+            "value": 2
+          },
+          {
+            "label": "Serious health conditions",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "currently_paying_insurance",
+        "text": "Are you already paying health insurance for parents?",
+        "type": "boolean",
+        "feature_name": "pays_parent_insurance"
+      },
+      {
+        "id": "insurance_premium_amount",
+        "text": "If yes, what is the annual premium?",
+        "type": "range",
+        "feature_name": "parent_insurance_premium",
+        "options": [
+          {
+            "label": "Not paying",
+            "value": 0
+          },
+          {
+            "label": "Less than \u20b925k",
+            "value": 1
+          },
+          {
+            "label": "\u20b925k - \u20b950k",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b950k",
+            "value": 3
+          }
+        ],
+        "conditional": "currently_paying_insurance"
+      },
+      {
+        "id": "can_afford_premium",
+        "text": "Can you afford \u20b925k-50k annual premium for parent insurance?",
+        "type": "boolean",
+        "feature_name": "can_afford_parent_premium"
+      }
+    ]
+  },
+  "nps_80ccd1b_extra": {
+    "name": "NPS Additional Deduction (80CCD(1B))",
+    "questions": [
+      {
+        "id": "has_nps_account",
+        "text": "Do you have an NPS Tier-I account?",
+        "type": "boolean",
+        "feature_name": "has_nps_account"
+      },
+      {
+        "id": "willing_to_contribute_extra_nps",
+        "text": "Can you contribute an extra \u20b950,000 to NPS this financial year?",
+        "type": "boolean",
+        "feature_name": "willing_to_contribute_extra_nps"
+      },
+      {
+        "id": "total_80c_utilized_so_far",
+        "text": "How much of the \u20b91.5L 80C limit have you already used?",
+        "type": "range",
+        "feature_name": "total_80c_utilized",
+        "options": [
+          {
+            "label": "Less than \u20b950k",
+            "value": 0
+          },
+          {
+            "label": "\u20b950k - \u20b91L",
+            "value": 1
+          },
+          {
+            "label": "\u20b91L - \u20b91.5L",
+            "value": 2
+          },
+          {
+            "label": "Full \u20b91.5L exhausted",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "employer_nps_contribution_percent",
+        "text": "Does your employer contribute to NPS? If yes, what percentage of salary?",
+        "type": "range",
+        "feature_name": "employer_nps_contribution",
+        "options": [
+          {
+            "label": "No employer contribution",
+            "value": 0
+          },
+          {
+            "label": "Less than 5%",
+            "value": 1
+          },
+          {
+            "label": "5-10%",
+            "value": 2
+          },
+          {
+            "label": "More than 10%",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "can_lock_funds_years",
+        "text": "Are you comfortable locking extra contribution in NPS for long term (until retirement)?",
+        "type": "boolean",
+        "feature_name": "can_lock_funds_years"
+      }
+    ]
+  },
+  "gift_children": {
+    "name": "Gift to Adult Children",
+    "questions": [
+      {
+        "id": "children_are_adults",
+        "text": "Are the intended recipients adults (18 years or older)?",
+        "type": "boolean",
+        "feature_name": "children_are_adults"
+      },
+      {
+        "id": "amount_to_gift",
+        "text": "Approximately how much do you plan to gift?",
+        "type": "range",
+        "feature_name": "amount_to_gift",
+        "options": [
+          {
+            "label": "Less than \u20b91L",
+            "value": 0
+          },
+          {
+            "label": "\u20b91L - \u20b95L",
+            "value": 1
+          },
+          {
+            "label": "\u20b95L - \u20b910L",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b910L",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "children_income_bracket",
+        "text": "Are the children in lower tax brackets than you?",
+        "type": "range",
+        "feature_name": "children_income_bracket",
+        "options": [
+          {
+            "label": "Nil/no income",
+            "value": 0
+          },
+          {
+            "label": "Low bracket (< 5L)",
+            "value": 1
+          },
+          {
+            "label": "Mid bracket (5-10L)",
+            "value": 2
+          },
+          {
+            "label": "High bracket (> 10L)",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "gift_mode",
+        "text": "How will the gift be transferred?",
+        "type": "range",
+        "feature_name": "gift_mode",
+        "options": [
+          {
+            "label": "Bank transfer/UPI",
+            "value": 0
+          },
+          {
+            "label": "Cheque",
+            "value": 1
+          },
+          {
+            "label": "Cash (limited to \u20b950k)",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "id": "willing_to_document",
+        "text": "Can you maintain gift deed and bank transfer proofs?",
+        "type": "boolean",
+        "feature_name": "willing_to_document"
+      }
+    ]
+  },
+  "interest_parents_24b": {
+    "name": "Interest Deduction on Self-Occupied Property (24b)",
+    "questions": [
+      {
+        "id": "loan_from_parents",
+        "text": "Did you take or plan to take a loan from parents for house purchase?",
+        "type": "boolean",
+        "feature_name": "loan_from_parents"
+      },
+      {
+        "id": "interest_paid_to_parents",
+        "text": "What is the annual interest paid/planned to parents?",
+        "type": "range",
+        "feature_name": "interest_paid_to_parents",
+        "options": [
+          {
+            "label": "Less than \u20b950k",
+            "value": 0
+          },
+          {
+            "label": "\u20b950k - \u20b91L",
+            "value": 1
+          },
+          {
+            "label": "\u20b91L - \u20b92L",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b92L",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "loan_documentation_exists",
+        "text": "Is there a formal loan agreement and bank transfer proof?",
+        "type": "boolean",
+        "feature_name": "loan_documentation_exists"
+      },
+      {
+        "id": "home_purchase_linked_to_loan",
+        "text": "Was the loan used specifically for house purchase or construction?",
+        "type": "boolean",
+        "feature_name": "home_purchase_linked_to_loan"
+      },
+      {
+        "id": "parents_willing_to_report",
+        "text": "Will parents report this interest income on their tax return?",
+        "type": "boolean",
+        "feature_name": "parents_willing_to_report"
+      }
+    ]
+  },
+  "joint_ownership": {
+    "name": "Joint Property Ownership Strategy",
+    "questions": [
+      {
+        "id": "is_joint_owner_with_spouse_or_relative",
+        "text": "Is the property co-owned with spouse or relative?",
+        "type": "boolean",
+        "feature_name": "is_joint_owner"
+      },
+      {
+        "id": "co_owner_share_percent",
+        "text": "What is your ownership share percentage?",
+        "type": "range",
+        "feature_name": "co_owner_share_percent",
+        "options": [
+          {
+            "label": "Equal (50-50)",
+            "value": 0
+          },
+          {
+            "label": "60-40 or 70-30",
+            "value": 1
+          },
+          {
+            "label": "80-20 or higher",
+            "value": 2
+          },
+          {
+            "label": "Other ratio",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "is_co_borrower_on_loan",
+        "text": "Are co-owners also co-borrowers on the home loan?",
+        "type": "boolean",
+        "feature_name": "is_co_borrower_on_loan"
+      },
+      {
+        "id": "each_coowner_claims_deductions",
+        "text": "Will each co-owner claim their share of principal and interest deductions?",
+        "type": "boolean",
+        "feature_name": "each_coowner_claims_deductions"
+      },
+      {
+        "id": "property_usage",
+        "text": "How is the property being used?",
+        "type": "range",
+        "feature_name": "property_usage",
+        "options": [
+          {
+            "label": "Self-occupied",
+            "value": 0
+          },
+          {
+            "label": "Let-out",
+            "value": 1
+          },
+          {
+            "label": "Partly let-out",
+            "value": 2
+          },
+          {
+            "label": "Vacant",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "registration_documents_PANs",
+        "text": "Are all co-owners' PANs and registration documents in order?",
+        "type": "boolean",
+        "feature_name": "registration_documents_ready"
+      }
+    ]
+  },
+  "leave_encashment": {
+    "name": "Leave Encashment Optimization",
+    "questions": [
+      {
+        "id": "employment_type",
+        "text": "What type of organization do you work for?",
+        "type": "range",
+        "feature_name": "employment_type",
+        "options": [
+          {
+            "label": "Central/State Government",
+            "value": 0
+          },
+          {
+            "label": "PSU",
+            "value": 1
+          },
+          {
+            "label": "Private sector",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "id": "expected_leave_encashment_amount",
+        "text": "What is the expected leave encashment payout amount?",
+        "type": "range",
+        "feature_name": "expected_leave_encashment_amount",
+        "options": [
+          {
+            "label": "Less than \u20b91L",
+            "value": 0
+          },
+          {
+            "label": "\u20b91L - \u20b93L",
+            "value": 1
+          },
+          {
+            "label": "\u20b93L - \u20b95L",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b95L",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "planned_resignation_or_retirement",
+        "text": "Are you planning to resign or retire this financial year?",
+        "type": "boolean",
+        "feature_name": "planned_resignation_or_retirement"
+      },
+      {
+        "id": "has_unused_leave_balance_days",
+        "text": "How many unused leave days do you have?",
+        "type": "range",
+        "feature_name": "has_unused_leave_balance_days",
+        "options": [
+          {
+            "label": "Less than 30 days",
+            "value": 0
+          },
+          {
+            "label": "30-90 days",
+            "value": 1
+          },
+          {
+            "label": "90-180 days",
+            "value": 2
+          },
+          {
+            "label": "More than 180 days",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "willing_to_time_encashment",
+        "text": "Can you change the timing of resignation/encashment if needed for tax planning?",
+        "type": "boolean",
+        "feature_name": "willing_to_time_encashment"
+      }
+    ]
+  },
+  "loan_relatives": {
+    "name": "Loan to Relatives Strategy",
+    "questions": [
+      {
+        "id": "loan_direction",
+        "text": "What is the direction of the loan?",
+        "type": "range",
+        "feature_name": "loan_direction",
+        "options": [
+          {
+            "label": "I borrowed from relative",
+            "value": 0
+          },
+          {
+            "label": "I lent to relative",
+            "value": 1
+          },
+          {
+            "label": "Planning either direction",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "id": "loan_amount",
+        "text": "What is the total loan amount?",
+        "type": "range",
+        "feature_name": "loan_amount",
+        "options": [
+          {
+            "label": "Less than \u20b91L",
+            "value": 0
+          },
+          {
+            "label": "\u20b91L - \u20b95L",
+            "value": 1
+          },
+          {
+            "label": "\u20b95L - \u20b910L",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b910L",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "interest_rate_documented",
+        "text": "Is the interest rate documented and paid via bank transfer?",
+        "type": "boolean",
+        "feature_name": "interest_rate_documented"
+      },
+      {
+        "id": "purpose_of_loan",
+        "text": "What is the purpose of the loan?",
+        "type": "range",
+        "feature_name": "purpose_of_loan",
+        "options": [
+          {
+            "label": "House purchase",
+            "value": 0
+          },
+          {
+            "label": "Business",
+            "value": 1
+          },
+          {
+            "label": "Personal",
+            "value": 2
+          },
+          {
+            "label": "Other",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "loan_agreement_exists",
+        "text": "Is there a formal loan agreement?",
+        "type": "boolean",
+        "feature_name": "loan_agreement_exists"
+      }
+    ]
+  },
+  "lta_exemption": {
+    "name": "Leave Travel Allowance (LTA)",
+    "questions": [
+      {
+        "id": "received_lta_in_salary",
+        "text": "Do you receive LTA as part of your salary structure?",
+        "type": "boolean",
+        "feature_name": "received_lta_in_salary"
+      },
+      {
+        "id": "traveled_on_allowable_route",
+        "text": "Did you travel on domestic journeys this financial year?",
+        "type": "boolean",
+        "feature_name": "traveled_on_allowable_route"
+      },
+      {
+        "id": "travel_expenses_documented",
+        "text": "Do you have travel tickets, boarding passes, and hotel invoices?",
+        "type": "boolean",
+        "feature_name": "travel_expenses_documented"
+      },
+      {
+        "id": "block_year_applicable",
+        "text": "Is this travel within the permitted block year for LTA claim (2022-2025 current block)?",
+        "type": "boolean",
+        "feature_name": "block_year_applicable"
+      },
+      {
+        "id": "family_travel_included",
+        "text": "Did the travel include family members as per your employer's policy?",
+        "type": "boolean",
+        "feature_name": "family_travel_included"
+      },
+      {
+        "id": "mode_of_travel",
+        "text": "What mode of travel did you use?",
+        "type": "range",
+        "feature_name": "mode_of_travel",
+        "options": [
+          {
+            "label": "Air (Economy/Business)",
+            "value": 0
+          },
+          {
+            "label": "Rail (AC/First Class)",
+            "value": 1
+          },
+          {
+            "label": "Road/Bus",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  "political_donation_80ggc": {
+    "name": "Political Donation (80GGC)",
+    "questions": [
+      {
+        "id": "donated_to_political_party",
+        "text": "Did you donate to a registered political party or electoral trust?",
+        "type": "boolean",
+        "feature_name": "donated_to_political_party"
+      },
+      {
+        "id": "donation_amount",
+        "text": "What is the donation amount this financial year?",
+        "type": "range",
+        "feature_name": "donation_amount",
+        "options": [
+          {
+            "label": "Less than \u20b910k",
+            "value": 0
+          },
+          {
+            "label": "\u20b910k - \u20b925k",
+            "value": 1
+          },
+          {
+            "label": "\u20b925k - \u20b950k",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b950k",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "donation_mode",
+        "text": "What was the mode of donation?",
+        "type": "range",
+        "feature_name": "donation_mode",
+        "options": [
+          {
+            "label": "Cheque",
+            "value": 0
+          },
+          {
+            "label": "Online/UPI/NEFT",
+            "value": 1
+          },
+          {
+            "label": "Cash (NOT eligible for 80GGC)",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "id": "donor_is_individual",
+        "text": "Are you donating as an individual (not as a company)?",
+        "type": "boolean",
+        "feature_name": "donor_is_individual"
+      },
+      {
+        "id": "receipt_available",
+        "text": "Do you have an official donation receipt from the party/trust?",
+        "type": "boolean",
+        "feature_name": "receipt_available"
+      }
+    ]
+  },
+  "reinvest_ppf_80c": {
+    "name": "PPF Reinvestment Strategy (80C)",
+    "questions": [
+      {
+        "id": "has_ppf_account",
+        "text": "Do you have an active PPF account?",
+        "type": "boolean",
+        "feature_name": "has_ppf_account"
+      },
+      {
+        "id": "ppf_account_age",
+        "text": "How old is your PPF account?",
+        "type": "range",
+        "feature_name": "ppf_account_age",
+        "options": [
+          {
+            "label": "Less than 5 years",
+            "value": 0
+          },
+          {
+            "label": "5-7 years",
+            "value": 1
+          },
+          {
+            "label": "7-15 years",
+            "value": 2
+          },
+          {
+            "label": "More than 15 years (matured)",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "ppf_withdrawable_amount",
+        "text": "Approximately how much is available for partial withdrawal or loan?",
+        "type": "range",
+        "feature_name": "ppf_withdrawable_amount",
+        "options": [
+          {
+            "label": "Not eligible yet",
+            "value": 0
+          },
+          {
+            "label": "Less than \u20b950k",
+            "value": 1
+          },
+          {
+            "label": "\u20b950k - \u20b91.5L",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b91.5L",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "total_80c_utilized",
+        "text": "How much 80C limit have you used this year?",
+        "type": "range",
+        "feature_name": "total_80c_utilized",
+        "options": [
+          {
+            "label": "Less than \u20b950k",
+            "value": 0
+          },
+          {
+            "label": "\u20b950k - \u20b91L",
+            "value": 1
+          },
+          {
+            "label": "\u20b91L - \u20b91.5L",
+            "value": 2
+          },
+          {
+            "label": "Full \u20b91.5L exhausted",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "willing_to_redeploy_funds",
+        "text": "Are you willing to withdraw and reinvest funds into 80C instruments?",
+        "type": "boolean",
+        "feature_name": "willing_to_redeploy_funds"
+      }
+    ]
+  },
+  "rent_to_parents": {
+    "name": "Rent to Parents Strategy",
+    "questions": [
+      {
+        "id": "living_in_parents_house",
+        "text": "Do you live in a house owned by your parents?",
+        "type": "boolean",
+        "feature_name": "living_in_parents_house"
+      },
+      {
+        "id": "paying_rent_to_parents",
+        "text": "Do you pay documented rent to your parents?",
+        "type": "boolean",
+        "feature_name": "paying_rent_to_parents"
+      },
+      {
+        "id": "monthly_rent_amount",
+        "text": "What is the monthly rent amount?",
+        "type": "range",
+        "feature_name": "monthly_rent_amount",
+        "options": [
+          {
+            "label": "Less than \u20b910k/month",
+            "value": 0
+          },
+          {
+            "label": "\u20b910k - \u20b920k/month",
+            "value": 1
+          },
+          {
+            "label": "\u20b920k - \u20b930k/month",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b930k/month",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "parents_will_report_rent",
+        "text": "Will your parents declare this rental income on their tax return?",
+        "type": "boolean",
+        "feature_name": "parents_will_report_rent"
+      },
+      {
+        "id": "landlord_pan_available",
+        "text": "Do you have your parents' PAN and can provide rent receipts?",
+        "type": "boolean",
+        "feature_name": "landlord_pan_available"
+      },
+      {
+        "id": "rental_agreement_exists",
+        "text": "Is there a formal rental agreement in place?",
+        "type": "boolean",
+        "feature_name": "rental_agreement_exists"
+      }
+    ]
+  },
+  "salary_flexi": {
+    "name": "Salary Restructuring (Flexi-Pay)",
+    "questions": [
+      {
+        "id": "employer_offers_flexi",
+        "text": "Does your employer offer flexible benefits or cafeteria plan?",
+        "type": "boolean",
+        "feature_name": "employer_offers_flexi"
+      },
+      {
+        "id": "desired_components",
+        "text": "Which tax-exempt components are you interested in?",
+        "type": "range",
+        "feature_name": "desired_components",
+        "options": [
+          {
+            "label": "Meal coupons",
+            "value": 0
+          },
+          {
+            "label": "Fuel/transport allowance",
+            "value": 1
+          },
+          {
+            "label": "LTA component",
+            "value": 2
+          },
+          {
+            "label": "Multiple components",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "expected_taxable_salary_reduction",
+        "text": "Expected reduction in taxable salary if restructured?",
+        "type": "range",
+        "feature_name": "expected_taxable_salary_reduction",
+        "options": [
+          {
+            "label": "Less than \u20b950k",
+            "value": 0
+          },
+          {
+            "label": "\u20b950k - \u20b91L",
+            "value": 1
+          },
+          {
+            "label": "\u20b91L - \u20b92L",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b92L",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "employer_supports_conversion",
+        "text": "Has your employer confirmed they can implement the restructuring?",
+        "type": "boolean",
+        "feature_name": "employer_supports_conversion"
+      },
+      {
+        "id": "willing_to_accept_tradeoffs",
+        "text": "Are you willing to accept potential trade-offs (like lower take-home or PF contributions)?",
+        "type": "boolean",
+        "feature_name": "willing_to_accept_tradeoffs"
+      }
+    ]
+  },
+  "setoff_capital_losses": {
+    "name": "Capital Loss Set-off Strategy",
+    "questions": [
+      {
+        "id": "has_capital_losses",
+        "text": "Do you have realized capital losses this financial year?",
+        "type": "boolean",
+        "feature_name": "has_capital_losses"
+      },
+      {
+        "id": "loss_type",
+        "text": "What type of capital loss do you have?",
+        "type": "range",
+        "feature_name": "loss_type",
+        "options": [
+          {
+            "label": "Short-term capital loss (STCL)",
+            "value": 0
+          },
+          {
+            "label": "Long-term capital loss (LTCL)",
+            "value": 1
+          },
+          {
+            "label": "Both STCL and LTCL",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "id": "loss_amount_total",
+        "text": "What is the total realized capital loss amount?",
+        "type": "range",
+        "feature_name": "loss_amount_total",
+        "options": [
+          {
+            "label": "Less than \u20b950k",
+            "value": 0
+          },
+          {
+            "label": "\u20b950k - \u20b91L",
+            "value": 1
+          },
+          {
+            "label": "\u20b91L - \u20b92L",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b92L",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "capital_gains_expected",
+        "text": "Do you expect any capital gains this financial year?",
+        "type": "range",
+        "feature_name": "capital_gains_expected",
+        "options": [
+          {
+            "label": "No gains expected",
+            "value": 0
+          },
+          {
+            "label": "Less than \u20b91L",
+            "value": 1
+          },
+          {
+            "label": "\u20b91L - \u20b95L",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b95L",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "history_of_carry_forward",
+        "text": "Do you have any capital losses carried forward from previous years?",
+        "type": "range",
+        "feature_name": "history_of_carry_forward",
+        "options": [
+          {
+            "label": "No carry forward",
+            "value": 0
+          },
+          {
+            "label": "Less than \u20b91L",
+            "value": 1
+          },
+          {
+            "label": "\u20b91L - \u20b93L",
+            "value": 2
+          },
+          {
+            "label": "More than \u20b93L",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "id": "willing_to_sell_assets",
+        "text": "Are you willing to book losses or harvest profits strategically to manage gains?",
+        "type": "boolean",
+        "feature_name": "willing_to_sell_assets"
+      }
+    ]
+  }
+}

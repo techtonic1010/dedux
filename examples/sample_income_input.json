@@ -1,0 +1,51 @@
+{
+  "user_id": "user_123",
+  "financial_year": "2024-25",
+  "age": 32,
+  "salary": {
+    "basic_salary": 600000,
+    "hra_received": 240000,
+    "special_allowance": 150000,
+    "transport_allowance": 19200,
+    "other_allowances": 50000,
+    "bonus": 100000,
+    "incentives": 50000,
+    "arrears": 0,
+    "employer_epf": 21600,
+    "employer_nps": 0,
+    "perquisites": 0,
+    "professional_tax_paid": 2400
+  },
+  "deductions": {
+    "epf_employee": 72000,
+    "ppf": 50000,
+    "lic_premium": 25000,
+    "elss_investment": 0,
+    "tuition_fees": 0,
+    "home_loan_principal": 0,
+    "nps_80ccd1b": 50000,
+    "health_insurance_self": 15000,
+    "health_insurance_parents": 0,
+    "donation_80g": 10000
+  },
+  "house_property": {
+    "annual_rent_received": 240000,
+    "property_tax_paid": 12000,
+    "home_loan_interest": 150000,
+    "is_self_occupied": false
+  },
+  "capital_gains": {
+    "stcg_equity": 50000,
+    "stcg_other": 0,
+    "ltcg_equity": 120000,
+    "ltcg_property": 0,
+    "ltcg_other": 0
+  },
+  "other_sources": {
+    "savings_interest": 8000,
+    "fd_interest": 35000,
+    "rd_interest": 0,
+    "dividends": 15000,
+    "other_income": 0
+  }
+}

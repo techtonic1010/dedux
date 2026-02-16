@@ -1,0 +1,124 @@
+{
+  "questions": [
+    {
+      "id": "equity_holdings",
+      "text": "Do you have equity investments (stocks/mutual funds)?",
+      "type": "boolean",
+      "feature_name": "has_equity_holdings",
+      "enabled_strategies": ["ltcg_optimization", "setoff_capital_losses", "reinvest_ppf_80c"]
+    },
+    {
+      "id": "donations",
+      "text": "Did you make any charitable donations this year?",
+      "type": "boolean",
+      "feature_name": "has_donations",
+      "enabled_strategies": ["donation_80g", "political_donation_80ggc"]
+    },
+    {
+      "id": "adult_children",
+      "text": "Do you have adult children (age 18+)?",
+      "type": "boolean",
+      "feature_name": "has_adult_children",
+      "enabled_strategies": ["gift_children", "parent_investment_routing"]
+    },
+    {
+      "id": "parents_exist",
+      "text": "Are your parents alive?",
+      "type": "boolean",
+      "feature_name": "has_parents",
+      "enabled_strategies": ["senior_parent_insurance", "parent_investment_routing", "rent_to_parents"]
+    },
+    {
+      "id": "parents_income",
+      "text": "If yes, what is their approximate annual income?",
+      "type": "range",
+      "feature_name": "parents_income_bracket",
+      "options": [
+        {"label": "No income / < ₹2.5L", "value": 0},
+        {"label": "₹2.5L - ₹5L", "value": 1},
+        {"label": "₹5L - ₹10L", "value": 2},
+        {"label": "> ₹10L", "value": 3}
+      ],
+      "conditional": "parents_exist",
+      "enabled_strategies": ["parent_investment_routing", "gift_children", "rent_to_parents"]
+    },
+    {
+      "id": "married",
+      "text": "Are you married?",
+      "type": "boolean",
+      "feature_name": "is_married",
+      "enabled_strategies": ["joint_ownership", "huf_creation"]
+    },
+    {
+      "id": "spouse_income",
+      "text": "Does your spouse have taxable income?",
+      "type": "boolean",
+      "feature_name": "spouse_has_income",
+      "conditional": "married",
+      "enabled_strategies": ["joint_ownership", "huf_creation"]
+    },
+    {
+      "id": "home_ownership",
+      "text": "Do you own a house?",
+      "type": "boolean",
+      "feature_name": "owns_house",
+      "enabled_strategies": ["joint_ownership", "interest_parents_24b", "rent_to_parents"]
+    },
+    {
+      "id": "home_loan",
+      "text": "Do you have a home loan?",
+      "type": "boolean",
+      "feature_name": "has_home_loan",
+      "enabled_strategies": ["interest_parents_24b", "joint_ownership"]
+    },
+    {
+      "id": "senior_citizen",
+      "text": "Are you 60 years or older?",
+      "type": "boolean",
+      "feature_name": "is_senior_citizen",
+      "enabled_strategies": ["senior_parent_insurance"]
+    },
+    {
+      "id": "health_issues",
+      "text": "Do you or your dependents have any disabilities/serious health conditions?",
+      "type": "boolean",
+      "feature_name": "has_health_issues",
+      "enabled_strategies": ["senior_parent_insurance"]
+    },
+    {
+      "id": "business_income",
+      "text": "Do you have business or freelance income?",
+      "type": "boolean",
+      "feature_name": "has_business_income",
+      "enabled_strategies": ["salary_flexi"]
+    },
+    {
+      "id": "rental_income",
+      "text": "Do you have rental income from property?",
+      "type": "boolean",
+      "feature_name": "has_rental_income",
+      "enabled_strategies": ["joint_ownership", "setoff_capital_losses", "rent_to_parents"]
+    },
+    {
+      "id": "education_loan",
+      "text": "Do you have an education loan?",
+      "type": "boolean",
+      "feature_name": "has_education_loan",
+      "enabled_strategies": []
+    },
+    {
+      "id": "salaried_employee",
+      "text": "Are you a salaried employee?",
+      "type": "boolean",
+      "feature_name": "is_salaried",
+      "enabled_strategies": ["nps_80ccd1b_extra", "lta_exemption", "leave_encashment", "salary_flexi"]
+    },
+    {
+      "id": "family_relationships",
+      "text": "Do you have close family relationships (siblings, in-laws, etc.)?",
+      "type": "boolean",
+      "feature_name": "has_extended_family",
+      "enabled_strategies": ["loan_relatives"]
+    }
+  ]
+}

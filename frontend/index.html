@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEDUX - AI-Powered Tax Optimization</title>
+    
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-main': '#F6F6F7',
+                        'text-primary': '#0F1720',
+                        'text-muted': '#9AA0A6',
+                        'panel-dark': '#0B0C10',
+                        'accent-mint': '#2EE6B6',
+                        'accent-blue': '#1E40AF',
+                        'accent-green': '#10B981',
+                        'accent-amber': '#F59E0B',
+                        'border-subtle': '#E8E9EB',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    spacing: {
+                        '220': '220px',
+                        '64': '64px',
+                    },
+                    borderRadius: {
+                        '12': '12px',
+                        '14': '14px',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-main font-sans text-text-primary antialiased">
+    
+    <!-- App Container -->
+    <div id="app" class="min-h-screen">
+        
+        <!-- Sidebar (hidden on mobile) -->
+        <aside id="sidebar" class="fixed left-0 top-0 h-screen w-220 bg-white shadow-sm hidden lg:block z-50">
+            <!-- Sidebar content injected by components.js -->
+        </aside>
+        
+        <!-- Main Content Area -->
+        <div id="main-wrapper" class="transition-all duration-300">
+            
+            <!-- Topbar (64px height - matches reference) -->
+            <header id="topbar" class="bg-white border-b border-border-subtle sticky top-0 z-40" style="height: 64px;">
+                <!-- Topbar content injected by components.js -->
+            </header>
+            
+            <!-- Page Content -->
+            <main id="page-content" class="p-6 lg:p-8">
+                <!-- Dynamic page content loads here -->
+                <div id="landing-page" class="page-view"></div>
+                <div id="login-page" class="page-view hidden"></div>
+                <div id="signup-page" class="page-view hidden"></div>
+                <div id="income-input-page" class="page-view hidden"></div>
+                <div id="deductions-page" class="page-view hidden"></div>
+                <div id="deductions-new-page" class="page-view hidden"></div>
+                <div id="base-questions-page" class="page-view hidden"></div>
+                <div id="adaptive-questions-page" class="page-view hidden"></div>
+                <div id="tax-calculation-page" class="page-view hidden"></div>
+                <div id="recommendations-page" class="page-view hidden"></div>
+                <div id="profile-page" class="page-view hidden"></div>
+            </main>
+            
+        </div>
+        
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/error-handler.js"></script>
+    <script src="js/performance.js?v=5"></script>
+    <script src="js/validation.js?v=5"></script>
+    <script src="js/export.js?v=5"></script>
+    <script src="js/api.js?v=14"></script>
+    <script src="js/router.js?v=5"></script>
+    <script src="js/components.js?v=10"></script>
+    <script src="js/pages/landing.js?v=10"></script>
+    <script src="js/pages/login.js?v=10"></script>
+    <script src="js/pages/income.js?v=10"></script>
+    <script src="js/pages/deductions.js?v=11"></script>
+    <script src="js/pages/deductions-new.js?v=1"></script>
+    <script src="js/pages/base-questions.js?v=15"></script>
+    <script src="js/pages/adaptive-questions.js?v=14"></script>
+    <script src="js/pages/tax-calculation.js?v=12"></script>
+    <script src="js/pages/recommendations.js?v=5"></script>
+    <script src="js/app.js?v=5"></script>
+    
+</body>
+</html>

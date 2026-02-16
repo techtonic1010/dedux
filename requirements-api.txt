@@ -1,0 +1,23 @@
+# FastAPI Backend Dependencies
+# Install with: pip install -r requirements-api.txt
+
+# Core FastAPI stack
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.5
+python-multipart==0.0.20
+
+# CORS and middleware
+python-jose[cryptography]==3.3.0  # For JWT authentication (future)
+passlib[bcrypt]==1.7.4  # For password hashing (future)
+
+# ML and data processing (already installed)
+joblib==1.5.3
+scikit-learn==1.8.0
+xgboost==3.1.3
+numpy==2.4.2
+scipy==1.17.0
+pandas==2.2.3
+
+# Additional utilities
+python-dotenv==1.0.1  # For environment variables

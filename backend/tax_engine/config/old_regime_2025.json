@@ -1,0 +1,500 @@
+{
+  "regime": "old",
+  "financial_year": "2025",
+  "description": "OLD Regime deduction rules (Budget 2024)",
+  
+  "rules": [
+    {
+      "id": "detect_senior_citizen",
+      "priority": 1,
+      "description": "Set senior citizen flag based on age",
+      "conditions": {"field": "age", "op": ">=", "value": 60},
+      "actions": [
+        {"type": "set_fact", "field": "is_senior_citizen", "value": true},
+        {"type": "add_tag", "tag": "senior_citizen"}
+      ]
+    },
+    
+    {
+      "id": "detect_super_senior_citizen",
+      "priority": 2,
+      "description": "Set super senior citizen flag",
+      "conditions": {"field": "age", "op": ">=", "value": 80},
+      "actions": [
+        {"type": "set_fact", "field": "is_super_senior_citizen", "value": true},
+        {"type": "add_tag", "tag": "super_senior_citizen"}
+      ]
+    },
+    
+    {
+      "id": "compute_house_property_income",
+      "priority": 3,
+      "description": "Compute income from house property (NAV - 30% - interest)",
+      "conditions": null,
+      "actions": [
+        {"type": "compute_house_property_income", "target": "income_from_house_property"}
+      ]
+    },
+    
+    {
+      "id": "compute_other_sources_income",
+      "priority": 4,
+      "description": "Sum all other sources income",
+      "conditions": null,
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": ["savings_interest", "fd_interest", "rd_interest", "dividends", "other_income"],
+          "target": "income_from_other_sources"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_capital_gains_total",
+      "priority": 4,
+      "description": "Sum all capital gains",
+      "conditions": null,
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": ["stcg_equity", "stcg_other", "ltcg_equity", "ltcg_property", "ltcg_other"],
+          "target": "total_capital_gains"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_gross_total_income",
+      "priority": 4,
+      "description": "Compute GTI = Salary + House Property + Capital Gains + Other Sources",
+      "conditions": null,
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": ["gross_salary", "income_from_house_property", "total_capital_gains", "income_from_other_sources"],
+          "target": "gross_total_income"
+        }
+      ]
+    },
+    
+    {
+      "id": "apply_standard_deduction_salary",
+      "priority": 5,
+      "description": "Standard deduction from salary (₹50,000) - available in BOTH regimes",
+      "conditions": {"field": "gross_salary", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "set_fact",
+          "field": "standard_deduction_amount",
+          "value": 50000
+        },
+        {
+          "type": "add_tag",
+          "tag": "standard_deduction_applied"
+        }
+      ]
+    },
+    
+    {
+      "id": "aggregate_80c_components",
+      "priority": 10,
+      "description": "Sum all 80C components (EPF, PPF, LIC, ELSS, etc.)",
+      "conditions": null,
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": [
+            "epf_employee", "ppf", "lic_premium", "elss_investment",
+            "tuition_fees", "home_loan_principal", "sukanya_samriddhi",
+            "nsc", "pension_plan_80ccc", "nps_80ccd1"
+          ],
+          "target": "total_80c_claimed"
+        }
+      ]
+    },
+    
+    {
+      "id": "cap_80c_at_limit",
+      "priority": 11,
+      "description": "Cap 80C+80CCC+80CCD(1) at ₹1.5L combined limit",
+      "conditions": {"field": "total_80c_claimed", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "cap_and_add",
+          "source": "total_80c_claimed",
+          "cap": 150000,
+          "target": "deduction_80c"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80ccd1b_extra",
+      "priority": 12,
+      "description": "80CCD(1B) - Extra ₹50k NPS deduction (over and above 80C)",
+      "conditions": {"field": "nps_80ccd1b", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "cap_and_add",
+          "source": "nps_80ccd1b",
+          "cap": 50000,
+          "target": "deduction_80ccd1b"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80ccd2_employer_nps",
+      "priority": 13,
+      "description": "80CCD(2) - Employer NPS contribution (10% of salary, NOT part of ₹1.5L cap, works in BOTH regimes)",
+      "conditions": {"field": "employer_nps", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "compute_80ccd2",
+          "target": "deduction_80ccd2"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80d_health_insurance",
+      "priority": 15,
+      "description": "80D - Health insurance (age-based limits)",
+      "conditions": {
+        "any": [
+          {"field": "health_insurance_self", "op": ">", "value": 0},
+          {"field": "health_insurance_parents", "op": ">", "value": 0}
+        ]
+      },
+      "actions": [
+        {"type": "compute_80d_limit", "target": "deduction_80d"}
+      ]
+    },
+    
+    {
+      "id": "compute_80e_education_loan",
+      "priority": 16,
+      "description": "80E - Education loan interest (no limit)",
+      "conditions": {"field": "education_loan_interest", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": ["education_loan_interest"],
+          "target": "deduction_80e"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80eea_first_home_loan",
+      "priority": 17,
+      "description": "80EEA - Extra ₹1.5L for first-time home buyers (affordable housing: property < ₹45L, loan < ₹35L)",
+      "conditions": {
+        "all": [
+          {"field": "first_home_loan_interest_80eea", "op": ">", "value": 0},
+          {"field": "is_first_time_home_buyer", "op": "==", "value": true}
+        ]
+      },
+      "actions": [
+        {
+          "type": "cap_and_add",
+          "source": "first_home_loan_interest_80eea",
+          "cap": 150000,
+          "target": "deduction_80eea"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80eeb_ev_loan",
+      "priority": 18,
+      "description": "80EEB - Electric vehicle loan interest (₹1.5L limit)",
+      "conditions": {"field": "ev_loan_interest", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "cap_and_add",
+          "source": "ev_loan_interest",
+          "cap": 150000,
+          "target": "deduction_80eeb"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_section_24b_home_loan_self",
+      "priority": 20,
+      "description": "Section 24(b) - Home loan interest (capped at ₹2L for self-occupied)",
+      "conditions": {
+        "all": [
+          {"field": "home_loan_interest", "op": ">", "value": 0},
+          {"field": "is_self_occupied", "op": "==", "value": true}
+        ]
+      },
+      "actions": [
+        {
+          "type": "cap_and_add",
+          "source": "home_loan_interest",
+          "cap": 200000,
+          "target": "deduction_24b"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_section_24b_let_out",
+      "priority": 21,
+      "description": "Section 24(b) - Home loan interest for let-out property (no cap)",
+      "conditions": {
+        "all": [
+          {"field": "home_loan_interest", "op": ">", "value": 0},
+          {"field": "is_self_occupied", "op": "==", "value": false}
+        ]
+      },
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": ["home_loan_interest"],
+          "target": "deduction_24b"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_hra_exemption",
+      "priority": 25,
+      "description": "HRA exemption (Section 10) - Least of 3-part formula",
+      "conditions": {
+        "all": [
+          {"field": "hra_received", "op": ">", "value": 0},
+          {"field": "rent_paid", "op": ">", "value": 0}
+        ]
+      },
+      "actions": [
+        {"type": "compute_hra_exemption", "target": "hra_exempt"}
+      ]
+    },
+    
+    {
+      "id": "compute_80gg_rent_without_hra",
+      "priority": 26,
+      "description": "80GG - Rent paid when NO HRA received (for self-employed or no HRA benefit)",
+      "conditions": {
+        "all": [
+          {"field": "rent_paid", "op": ">", "value": 0},
+          {"field": "hra_received", "op": "==", "value": 0}
+        ]
+      },
+      "actions": [
+        {"type": "compute_80gg_exemption", "target": "deduction_80gg"}
+      ]
+    },
+    
+    {
+      "id": "compute_80tta_savings_interest",
+      "priority": 30,
+      "description": "80TTA - Interest on savings (non-senior, ₹10k limit)",
+      "conditions": {
+        "all": [
+          {"field": "savings_interest", "op": ">", "value": 0},
+          {"field": "is_senior_citizen", "op": "!=", "value": true}
+        ]
+      },
+      "actions": [
+        {
+          "type": "cap_and_add",
+          "source": "savings_interest",
+          "cap": 10000,
+          "target": "deduction_80tta"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80ttb_savings_interest_senior",
+      "priority": 31,
+      "description": "80TTB - Interest on savings (senior, ₹50k limit, overrides 80TTA)",
+      "conditions": {
+        "all": [
+          {"field": "savings_interest", "op": ">", "value": 0},
+          {"field": "is_senior_citizen", "op": "==", "value": true}
+        ]
+      },
+      "actions": [
+        {
+          "type": "cap_and_add",
+          "source": "savings_interest",
+          "cap": 50000,
+          "target": "deduction_80ttb"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80g_donations_100",
+      "priority": 35,
+      "description": "80G - Donations 100% deductible",
+      "conditions": {"field": "donation_80g", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": ["donation_80g"],
+          "target": "deduction_80g"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80g_donations_50",
+      "priority": 36,
+      "description": "80G - Donations 50% deductible",
+      "conditions": {"field": "donation_80g_50_percent", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "multiply_and_add",
+          "source": "donation_80g_50_percent",
+          "multiplier": 0.5,
+          "target": "deduction_80g"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80ddb_medical_treatment",
+      "priority": 40,
+      "description": "80DDB - Medical treatment (₹40k or ₹1L for senior)",
+      "conditions": {"field": "medical_treatment_80ddb", "op": ">", "value": 0},
+      "actions": [
+        {
+          "type": "cap_and_add",
+          "source": "medical_treatment_80ddb",
+          "cap": 40000,
+          "target": "deduction_80ddb"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80ddb_medical_treatment_senior",
+      "priority": 41,
+      "description": "80DDB - Medical treatment for seniors (₹1L limit, overrides base)",
+      "conditions": {
+        "all": [
+          {"field": "medical_treatment_80ddb", "op": ">", "value": 0},
+          {"field": "is_senior_citizen", "op": "==", "value": true}
+        ]
+      },
+      "actions": [
+        {
+          "type": "cap_and_add",
+          "source": "medical_treatment_80ddb",
+          "cap": 100000,
+          "target": "deduction_80ddb"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80dd_disability_dependent",
+      "priority": 45,
+      "description": "80DD - Disability (dependent) - ₹75k normal, ₹1.25L severe",
+      "conditions": {"field": "disability_dependent_80dd", "op": "==", "value": true},
+      "actions": [
+        {
+          "type": "set_fact",
+          "field": "deduction_80dd",
+          "value": 75000
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80dd_disability_dependent_severe",
+      "priority": 46,
+      "description": "80DD - Disability (dependent) severe - ₹1.25L",
+      "conditions": {"field": "disability_dependent_80dd_severe", "op": "==", "value": true},
+      "actions": [
+        {
+          "type": "set_fact",
+          "field": "deduction_80dd",
+          "value": 125000
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80u_disability_self",
+      "priority": 47,
+      "description": "80U - Disability (self) - ₹75k normal, ₹1.25L severe",
+      "conditions": {"field": "disability_self_80u", "op": "==", "value": true},
+      "actions": [
+        {
+          "type": "set_fact",
+          "field": "deduction_80u",
+          "value": 75000
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_80u_disability_self_severe",
+      "priority": 48,
+      "description": "80U - Disability (self) severe - ₹1.25L",
+      "conditions": {"field": "disability_self_80u_severe", "op": "==", "value": true},
+      "actions": [
+        {
+          "type": "set_fact",
+          "field": "deduction_80u",
+          "value": 125000
+        }
+      ]
+    },
+    
+    {
+      "id": "aggregate_chapter_via_deductions",
+      "priority": 100,
+      "description": "Sum all Chapter VI-A deductions into total",
+      "conditions": null,
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": [
+            "deduction_80c", "deduction_80ccd1b", "deduction_80d",
+            "deduction_80e", "deduction_80tta", "deduction_80ttb",
+            "deduction_80g", "deduction_80ddb", "deduction_80dd", "deduction_80u"
+          ],
+          "target": "total_chapter_via"
+        }
+      ]
+    },
+    
+    {
+      "id": "aggregate_all_deductions",
+      "priority": 101,
+      "description": "Sum all deductions (Standard + Chapter VI-A + Section 24b + HRA)",
+      "conditions": null,
+      "actions": [
+        {
+          "type": "sum_into",
+          "sources": ["standard_deduction_amount", "total_chapter_via", "deduction_24b", "hra_exempt"],
+          "target": "total_deductions"
+        }
+      ]
+    },
+    
+    {
+      "id": "compute_taxable_income",
+      "priority": 102,
+      "description": "Compute Taxable Income = GTI - Total Deductions",
+      "conditions": null,
+      "actions": [
+        {
+          "type": "subtract",
+          "minuend": "gross_total_income",
+          "subtrahend": "total_deductions",
+          "target": "taxable_income"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+{
+  "ltcg_optimization": {
+    "name": "LTCG Tax Harvesting",
+    "questions": [
+      {
+        "id": "has_equity_holdings",
+        "text": "Do you currently hold equity investments (stocks/mutual funds)?",
+        "type": "boolean"
+      },
+      {
+        "id": "last_12m_realized_ltcg",
+        "text": "What is your realized Long Term Capital Gains in the last 12 months? (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 80000"
+      },
+      {
+        "id": "unrealized_ltcg_estimate",
+        "text": "Approximate unrealized LTCG in your current holdings? (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 150000"
+      },
+      {
+        "id": "holding_period_days_avg",
+        "text": "Average holding period of your equity investments (in days)",
+        "type": "numeric",
+        "placeholder": "e.g., 450"
+      },
+      {
+        "id": "willing_to_sell_and_rebuy",
+        "text": "Are you willing to sell and rebuy stocks for tax harvesting?",
+        "type": "boolean"
+      },
+      {
+        "id": "ltcg_near_threshold",
+        "text": "Are you close to the ₹1.25L LTCG exemption threshold?",
+        "type": "boolean"
+      },
+      {
+        "id": "total_potential_ltcg",
+        "text": "Total potential LTCG if you sell all holdings today (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 200000"
+      }
+    ]
+  },
+  "donation_80g": {
+    "name": "80G Donation Optimization",
+    "questions": [
+      {
+        "id": "has_donations",
+        "text": "Have you made any charitable donations this financial year?",
+        "type": "boolean"
+      },
+      {
+        "id": "donation_total",
+        "text": "Total donation amount (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 25000"
+      },
+      {
+        "id": "donation_mode_has_cash",
+        "text": "Have you made any donations in cash (above ₹2000)?",
+        "type": "boolean"
+      },
+      {
+        "id": "donation_has_100pct_beneficiary",
+        "text": "Have you donated to organizations offering 100% deduction under 80G?",
+        "type": "boolean"
+      },
+      {
+        "id": "gross_total_income",
+        "text": "What is your Gross Total Income? (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 1200000"
+      },
+      {
+        "id": "has_receipts",
+        "text": "Do you have 80G-compliant receipts for all donations?",
+        "type": "boolean"
+      }
+    ]
+  },
+  "gift_children": {
+    "name": "Gift or Loan to Adult Children",
+    "questions": [
+      {
+        "id": "children_adult",
+        "text": "Do you have adult children (18+ years)?",
+        "type": "boolean"
+      },
+      {
+        "id": "willing_to_gift_or_loan",
+        "text": "Are you willing to gift or loan money to your adult children?",
+        "type": "boolean"
+      },
+      {
+        "id": "amount_to_transfer",
+        "text": "Expected amount to transfer (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 300000"
+      },
+      {
+        "id": "children_tax_bracket_low",
+        "text": "Are your adult children in a lower tax bracket than you?",
+        "type": "boolean"
+      },
+      {
+        "id": "transfer_cash_risk",
+        "text": "Are you concerned about cash transfer scrutiny (amounts > ₹2L)?",
+        "type": "boolean"
+      }
+    ]
+  },
+  "huf_creation": {
+    "name": "HUF Formation",
+    "questions": [
+      {
+        "id": "is_hindu",
+        "text": "Do you belong to Hindu, Jain, Sikh, or Buddhist faith?",
+        "type": "boolean"
+      },
+      {
+        "id": "has_ancestral_property_or_business_income",
+        "text": "Do you have ancestral property or can start a family business?",
+        "type": "boolean"
+      },
+      {
+        "id": "willing_to_manage_huf",
+        "text": "Are you willing to maintain separate HUF books and compliance?",
+        "type": "boolean"
+      },
+      {
+        "id": "expected_income_for_huf",
+        "text": "Expected annual income to route through HUF (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 400000"
+      },
+      {
+        "id": "huf_viability_threshold_met",
+        "text": "Is the expected HUF income above ₹2.5L annually?",
+        "type": "boolean"
+      }
+    ]
+  },
+  "interest_parents_24b": {
+    "name": "Interest Payment to Parents (24b)",
+    "questions": [
+      {
+        "id": "loan_from_parents",
+        "text": "Have you taken a loan from your parents?",
+        "type": "boolean"
+      },
+      {
+        "id": "interest_paid_to_parents",
+        "text": "Annual interest paid to parents (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 50000"
+      },
+      {
+        "id": "parents_income_bracket",
+        "text": "Parents' annual income bracket (0: <2.5L, 1: 2.5-5L, 2: 5-10L, 3: >10L)",
+        "type": "numeric",
+        "placeholder": "e.g., 0 or 1"
+      },
+      {
+        "id": "loan_documentation_exists",
+        "text": "Do you have a proper loan agreement document?",
+        "type": "boolean"
+      },
+      {
+        "id": "home_purchase_linked_to_loan",
+        "text": "Was this loan used for home purchase/construction?",
+        "type": "boolean"
+      },
+      {
+        "id": "interest_payment_bank_trail",
+        "text": "Are interest payments made through bank transfer?",
+        "type": "boolean"
+      }
+    ]
+  },
+  "parent_investment_routing": {
+    "name": "Parent Investment Routing",
+    "questions": [
+      {
+        "id": "parents_age",
+        "text": "Parents' age (in years)",
+        "type": "numeric",
+        "placeholder": "e.g., 65"
+      },
+      {
+        "id": "parents_tax_bracket",
+        "text": "Parents' tax bracket (0: <2.5L, 1: 2.5-5L, 2: 5-10L, 3: >10L)",
+        "type": "numeric",
+        "placeholder": "e.g., 0"
+      },
+      {
+        "id": "willing_to_gift_funds_to_parents",
+        "text": "Are you willing to gift funds to parents for investment?",
+        "type": "boolean"
+      },
+      {
+        "id": "expected_amount_to_gift",
+        "text": "Expected annual gift amount to parents (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 100000"
+      },
+      {
+        "id": "parents_investment_capacity_or_preference",
+        "text": "Are your parents comfortable managing investments?",
+        "type": "boolean"
+      },
+      {
+        "id": "parents_are_senior",
+        "text": "Are your parents senior citizens (60+ years)?",
+        "type": "boolean"
+      },
+      {
+        "id": "gift_below_cash_penalty_threshold",
+        "text": "Will the gift be below ₹2L to avoid cash scrutiny?",
+        "type": "boolean"
+      }
+    ]
+  },
+  "joint_ownership": {
+    "name": "Joint Ownership Co-borrower Benefit",
+    "questions": [
+      {
+        "id": "is_joint_owner_with_spouse",
+        "text": "Do you jointly own property with your spouse?",
+        "type": "boolean"
+      },
+      {
+        "id": "is_co_borrower_on_loan",
+        "text": "Is your spouse a co-borrower on the home loan?",
+        "type": "boolean"
+      },
+      {
+        "id": "share_percentage_owned",
+        "text": "What percentage of the property do you own? (0-100)",
+        "type": "numeric",
+        "placeholder": "e.g., 50"
+      },
+      {
+        "id": "spouses_different_tax_slabs",
+        "text": "Are you and your spouse in different tax brackets?",
+        "type": "boolean"
+      },
+      {
+        "id": "planned_sale_or_disposal",
+        "text": "Planning to sell or dispose of the property soon?",
+        "type": "boolean"
+      }
+    ]
+  },
+  "leave_encashment": {
+    "name": "Leave Encashment Planning",
+    "questions": [
+      {
+        "id": "employment_type",
+        "text": "Employment type (0: Private, 1: Government, 2: PSU)",
+        "type": "numeric",
+        "placeholder": "e.g., 0"
+      },
+      {
+        "id": "expected_leave_encashment_amount",
+        "text": "Expected leave encashment amount at retirement (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 800000"
+      },
+      {
+        "id": "planned_retirement_or_resignation_date",
+        "text": "How many months until retirement/resignation?",
+        "type": "numeric",
+        "placeholder": "e.g., 36"
+      },
+      {
+        "id": "has_unused_leave_balance",
+        "text": "Do you have unused leave balance that can be encashed?",
+        "type": "boolean"
+      },
+      {
+        "id": "private_exemption_limit",
+        "text": "Estimated exemption limit for private sector (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 300000"
+      },
+      {
+        "id": "eligible_under_private_limit",
+        "text": "Will your encashment be within the ₹3L private sector limit?",
+        "type": "boolean"
+      }
+    ]
+  },
+  "lta_exemption": {
+    "name": "Leave Travel Allowance Planning",
+    "questions": [
+      {
+        "id": "is_salaried_employee",
+        "text": "Are you a salaried employee?",
+        "type": "boolean"
+      },
+      {
+        "id": "company_provides_lta",
+        "text": "Does your company provide LTA benefit?",
+        "type": "boolean"
+      },
+      {
+        "id": "travel_taken_this_block",
+        "text": "Have you taken any domestic travel in the current 4-year block?",
+        "type": "boolean"
+      },
+      {
+        "id": "travel_bills_available",
+        "text": "Do you have travel bills (tickets, boarding passes) available?",
+        "type": "boolean"
+      },
+      {
+        "id": "lta_block_remaining",
+        "text": "How many years remaining in current LTA block? (0-4)",
+        "type": "numeric",
+        "placeholder": "e.g., 2"
+      },
+      {
+        "id": "lta_claim_possible",
+        "text": "Can you plan domestic travel to claim LTA this year?",
+        "type": "boolean"
+      }
+    ]
+  },
+  "loan_relatives": {
+    "name": "Loan from Relatives Interest Claim",
+    "questions": [
+      {
+        "id": "loan_taken_from_relative",
+        "text": "Have you taken a loan from a relative?",
+        "type": "boolean"
+      },
+      {
+        "id": "loan_used_for_house_or_business",
+        "text": "Was the loan used for house purchase/business purpose?",
+        "type": "boolean"
+      },
+      {
+        "id": "interest_paid_to_relative",
+        "text": "Annual interest paid to relative (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 60000"
+      },
+      {
+        "id": "loan_agreement_exists",
+        "text": "Do you have a proper loan agreement document?",
+        "type": "boolean"
+      },
+      {
+        "id": "payments_through_bank",
+        "text": "Are all payments made through bank transfer?",
+        "type": "boolean"
+      },
+      {
+        "id": "relative_tax_bracket_low",
+        "text": "Is the relative in a lower tax bracket than you?",
+        "type": "boolean"
+      }
+    ]
+  },
+  "nps_80ccd1b_extra": {
+    "name": "Maximize NPS 80CCD(1B)",
+    "questions": [
+      {
+        "id": "has_nps_account",
+        "text": "Do you have an active NPS account?",
+        "type": "boolean"
+      },
+      {
+        "id": "willing_to_contribute_extra_nps",
+        "text": "Are you willing to contribute extra to NPS (over 80C)?",
+        "type": "boolean"
+      },
+      {
+        "id": "employer_nps_contribution_percent",
+        "text": "Employer NPS contribution as % of basic (0-14)",
+        "type": "numeric",
+        "placeholder": "e.g., 10"
+      },
+      {
+        "id": "total_80c_utilized_so_far",
+        "text": "How much of ₹1.5L 80C limit have you already used? (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 150000"
+      },
+      {
+        "id": "remaining_80c_capacity",
+        "text": "Remaining 80C capacity (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 0"
+      }
+    ]
+  },
+  "senior_parent_insurance": {
+    "name": "Parents Medical Expense 80D",
+    "questions": [
+      {
+        "id": "parents_age",
+        "text": "Parents' age (in years)",
+        "type": "numeric",
+        "placeholder": "e.g., 68"
+      },
+      {
+        "id": "parents_have_health_insurance",
+        "text": "Do your parents have health insurance?",
+        "type": "boolean"
+      },
+      {
+        "id": "parents_medical_expenses_paid",
+        "text": "Annual medical expenses paid for parents (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 40000"
+      },
+      {
+        "id": "diagnosed_specified_disease",
+        "text": "Are parents diagnosed with any specified diseases (80DDB eligible)?",
+        "type": "boolean"
+      },
+      {
+        "id": "medical_certificate_available",
+        "text": "Do you have medical certificates and bills?",
+        "type": "boolean"
+      },
+      {
+        "id": "parents_are_senior",
+        "text": "Are your parents senior citizens (60+ years)?",
+        "type": "boolean"
+      }
+    ]
+  },
+  "political_donation_80ggc": {
+    "name": "Political Donation 80GGC",
+    "questions": [
+      {
+        "id": "donated_political_party",
+        "text": "Have you donated to a registered political party?",
+        "type": "boolean"
+      },
+      {
+        "id": "political_donation_amount",
+        "text": "Total political donation amount (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 20000"
+      },
+      {
+        "id": "political_donation_non_cash",
+        "text": "Was the donation made in non-cash mode (cheque/online)?",
+        "type": "boolean"
+      },
+      {
+        "id": "political_donation_pct_of_gti",
+        "text": "Donation as percentage of Gross Total Income (0-100)",
+        "type": "numeric",
+        "placeholder": "e.g., 2"
+      },
+      {
+        "id": "donation_receipt_available",
+        "text": "Do you have a valid receipt from the political party?",
+        "type": "boolean"
+      }
+    ]
+  },
+  "reinvest_ppf_80c": {
+    "name": "Reinvest PPF 80C",
+    "questions": [
+      {
+        "id": "has_ppf_account",
+        "text": "Do you have a PPF account?",
+        "type": "boolean"
+      },
+      {
+        "id": "ppf_account_open_year",
+        "text": "Year when PPF account was opened",
+        "type": "numeric",
+        "placeholder": "e.g., 2010"
+      },
+      {
+        "id": "ppf_withdrawable_amount",
+        "text": "Amount available for withdrawal from PPF (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 500000"
+      },
+      {
+        "id": "total_80c_utilized_so_far",
+        "text": "How much of ₹1.5L 80C limit have you already used? (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 100000"
+      },
+      {
+        "id": "willing_to_reinvest_ppf_or_topup",
+        "text": "Are you willing to reinvest withdrawn PPF or top-up?",
+        "type": "boolean"
+      },
+      {
+        "id": "ppf_account_age_years",
+        "text": "Age of your PPF account (in years)",
+        "type": "numeric",
+        "placeholder": "e.g., 14"
+      },
+      {
+        "id": "remaining_80c_capacity",
+        "text": "Remaining 80C capacity (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 50000"
+      }
+    ]
+  },
+  "rent_to_parents": {
+    "name": "Rent to Parents HRA",
+    "questions": [
+      {
+        "id": "living_in_parents_house",
+        "text": "Are you currently living in your parents' house?",
+        "type": "boolean"
+      },
+      {
+        "id": "paying_rent_to_parents",
+        "text": "Are you paying rent to your parents?",
+        "type": "boolean"
+      },
+      {
+        "id": "rent_amount_paid",
+        "text": "Monthly rent paid to parents (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 15000"
+      },
+      {
+        "id": "parents_report_rental_income",
+        "text": "Will your parents report this as rental income?",
+        "type": "boolean"
+      },
+      {
+        "id": "landlord_pan_available",
+        "text": "Do you have your parents' PAN for HRA exemption?",
+        "type": "boolean"
+      },
+      {
+        "id": "annual_rent_paid",
+        "text": "Total annual rent paid (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 180000"
+      }
+    ]
+  },
+  "salary_flexi": {
+    "name": "Salary Flexi Benefits Optimization",
+    "questions": [
+      {
+        "id": "is_salaried_employee",
+        "text": "Are you a salaried employee?",
+        "type": "boolean"
+      },
+      {
+        "id": "company_allows_flexi_benefits",
+        "text": "Does your company allow flexi-benefit structuring?",
+        "type": "boolean"
+      },
+      {
+        "id": "uses_food_coupons",
+        "text": "Do you currently use food coupons/meal vouchers?",
+        "type": "boolean"
+      },
+      {
+        "id": "uses_reimbursements",
+        "text": "Do you claim reimbursements (phone, internet, books)?",
+        "type": "boolean"
+      },
+      {
+        "id": "taxable_salary_reduction_potential",
+        "text": "Potential taxable salary reduction through flexi benefits (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 50000"
+      }
+    ]
+  },
+  "setoff_capital_losses": {
+    "name": "Set-off Capital Losses",
+    "questions": [
+      {
+        "id": "has_capital_losses",
+        "text": "Do you have capital losses from equity/mutual funds?",
+        "type": "boolean"
+      },
+      {
+        "id": "loss_amount_short_term",
+        "text": "Short-term capital loss amount (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 30000"
+      },
+      {
+        "id": "loss_amount_long_term",
+        "text": "Long-term capital loss amount (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 20000"
+      },
+      {
+        "id": "total_capital_loss",
+        "text": "Total capital loss (STCL + LTCL) (in ₹)",
+        "type": "numeric",
+        "placeholder": "e.g., 50000"
+      },
+      {
+        "id": "past_losses_carried_forward_years",
+        "text": "Number of years for which losses have been carried forward (0-8)",
+        "type": "numeric",
+        "placeholder": "e.g., 2"
+      },
+      {
+        "id": "planned_disposals_next_year",
+        "text": "Planning to sell equity holdings next year?",
+        "type": "boolean"
+      }
+    ]
+  }
+}
